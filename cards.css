@@ -1,0 +1,1052 @@
+/* ==========================================================================
+   HUDA PHILOSOPHY — POKÉMON TCG STYLE CARD DESIGN SYSTEM (cards.css)
+   Reusable, self-contained HTML/CSS Pokémon-style collectible cards built
+   specifically for «الفلسفة مع هدى» Classification & Educational Card Games.
+   Aspect Ratio: 747 / 1038 (Exact Pokémon TCG Standard)
+   Two Core Sections: (1) Illustration Window  (2) Spacious RTL Game Text Box
+   ========================================================================== */
+
+/* ---------- 3D Interactive Card Stage Wrapper ---------- */
+.poke-card-wrap {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --holo-opacity: 0;
+  --card-scale: 1;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  width: 100%;
+  container-type: inline-size;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  animation: cardDealIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--deal-index, 0) * 55ms);
+}
+
+@keyframes cardDealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.poke-card-wrap:focus-visible {
+  outline: 3px solid #48b2e6;
+  outline-offset: 6px;
+  border-radius: 22px;
+}
+
+/* ---------- Core Card Shell (Exact 747:1038 Aspect Ratio) ---------- */
+.poke-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 747 / 1038;
+  border-radius: 5.1cqw;
+  padding: 4.1cqw;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--card-scale));
+  transform-style: preserve-3d;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+
+  /* Default Classic TCG Yellow Border */
+  background: var(
+    --card-border-bg,
+    linear-gradient(145deg, #fbe06b 0%, #f5c93b 32%, #e6b221 68%, #f8d85c 100%)
+  );
+  box-shadow:
+    0 18px 38px -12px rgba(10, 22, 48, 0.34),
+    0 6px 14px -4px rgba(10, 22, 48, 0.18),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.68),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.22);
+}
+
+.poke-card-wrap:hover .poke-card {
+  --card-scale: 1.028;
+  box-shadow:
+    0 28px 54px -14px rgba(10, 22, 48, 0.44),
+    0 10px 22px -6px rgba(10, 22, 48, 0.22),
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    inset 0 -1.5px 2.5px rgba(0, 0, 0, 0.26);
+}
+
+.poke-card-wrap.is-tilting .poke-card {
+  transition: box-shadow 0.2s ease;
+}
+
+/* Subtle metallic inner edge between outer border and inner canvas */
+.poke-card::before {
+  content: "";
+  position: absolute;
+  inset: 3.6cqw;
+  border-radius: 2.5cqw;
+  background: var(--card-inner-rim, rgba(0, 0, 0, 0.16));
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- Inner Elemental Card Canvas ---------- */
+.poke-card__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 2.15cqw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-canvas-bg, #5dc0ec);
+  box-shadow:
+    inset 0 0 0 0.45cqw rgba(255, 255, 255, 0.34),
+    inset 0 0 12cqw rgba(255, 255, 255, 0.14);
+}
+
+/* Watercolor / stippled print grain overlay for authentic printed-card feel */
+.poke-card__texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--card-texture-opacity, 0.48);
+  background-image: var(
+    --card-texture-pattern,
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 82% 72%, rgba(255, 255, 255, 0.38) 0%, transparent 48%),
+    radial-gradient(circle at 52% 58%, rgba(0, 0, 0, 0.08) 0%, transparent 55%)
+  );
+  mix-blend-mode: var(--card-texture-blend, soft-light);
+}
+
+/* Subtle fine cardstock noise stipple */
+.poke-card__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--card-grain-opacity, 0.12);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(0, 0, 0, 0.45) 0.6px, transparent 0.6px);
+  background-size: 3.2px 3.2px;
+  background-position: 0 0, 1.6px 1.6px;
+}
+
+/* Faint Hoopoe watermark etched into lower card area */
+.poke-card__watermark {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  width: 38cqw;
+  height: 38cqw;
+  transform: translateX(-50%);
+  opacity: var(--card-watermark-opacity, 0.09);
+  pointer-events: none;
+  z-index: 1;
+  color: var(--card-watermark-color, #ffffff);
+  filter: blur(0.2px);
+}
+
+/* ---------- Top Header Bar (SaaS Logo Pill + Elemental Emblem Orb) ---------- */
+.poke-card__header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 2.1cqw 3.1cqw 1.4cqw;
+  direction: rtl;
+  flex-shrink: 0;
+}
+
+/* Authentic Pokémon beveled metallic pill reimagined for «الفلسفة مع هدى» */
+.poke-card__brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.7cqw;
+  padding: 0.95cqw 2.4cqw 0.95cqw 3.1cqw;
+  border-radius: 1.5cqw 3.4cqw 1.5cqw 3.4cqw;
+  background: var(
+    --card-pill-bg,
+    linear-gradient(180deg, #ffffff 0%, #e4eaf0 48%, #c7d1db 55%, #eef3f7 100%)
+  );
+  border: 0.42cqw solid var(--card-pill-border, rgba(255, 255, 255, 0.88));
+  box-shadow:
+    0 0.6cqw 1.5cqw rgba(0, 0, 0, 0.24),
+    inset 0 0.3cqw 0.4cqw rgba(255, 255, 255, 0.95),
+    inset 0 -0.35cqw 0.5cqw rgba(0, 0, 0, 0.16);
+  max-width: 75%;
+}
+
+.poke-card__logo-mark {
+  width: 6.7cqw;
+  height: 6.7cqw;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 0.3cqw 0.6cqw rgba(14, 74, 115, 0.28));
+}
+
+.poke-card__brand-text {
+  font-family: var(--font-logo, "Cairo", "Readex Pro", sans-serif);
+  font-weight: 900;
+  font-size: 3.55cqw;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--card-pill-ink, #123654);
+  white-space: nowrap;
+  text-shadow: var(--card-pill-text-shadow, 0 0.2cqw 0 rgba(255, 255, 255, 0.8));
+}
+
+/* Iconic Glossy Circular Pokémon Type Orb */
+.poke-card__type-orb {
+  position: relative;
+  width: 9cqw;
+  height: 9cqw;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--orb-bg, radial-gradient(circle at 32% 28%, #82d8ff, #1789d4 65%, #0c4d82 100%));
+  border: 0.72cqw solid var(--orb-ring, #ffffff);
+  box-shadow:
+    0 0.6cqw 1.6cqw rgba(0, 0, 0, 0.34),
+    inset 0 0.7cqw 1.1cqw rgba(255, 255, 255, 0.55),
+    inset 0 -0.8cqw 1.1cqw rgba(0, 0, 0, 0.32);
+  color: var(--orb-glyph, #ffffff);
+  overflow: hidden;
+}
+
+.poke-card__type-orb::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 16%;
+  width: 54%;
+  height: 32%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.poke-card__type-orb svg {
+  position: relative;
+  z-index: 1;
+  width: 58%;
+  height: 58%;
+  display: block;
+  filter: drop-shadow(0 0.25cqw 0.45cqw rgba(0, 0, 0, 0.28));
+}
+
+/* ---------- SECTION 1: Illustration Window ("Image Section") ---------- */
+.poke-card__art-section {
+  position: relative;
+  z-index: 4;
+  margin: 0 3.5cqw;
+  flex-shrink: 0;
+}
+
+/* Authentic beveled metallic Pokémon artwork frame */
+.poke-card__art-frame {
+  position: relative;
+  padding: 1.55cqw;
+  border-radius: 1.2cqw;
+  background: var(
+    --card-art-frame-bg,
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #ced7e0 18%,
+      #7c8a98 42%,
+      #f2f6fa 64%,
+      #9aa7b4 84%,
+      #eef2f6 100%
+    )
+  );
+  box-shadow:
+    0 1cqw 2.4cqw rgba(0, 0, 0, 0.28),
+    inset 0 0 0 0.32cqw rgba(255, 255, 255, 0.72);
+}
+
+/* Inner scenic Pokémon stage */
+.poke-card__art-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.6;
+  border-radius: 0.55cqw;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(
+    --art-stage-bg,
+    radial-gradient(circle at 50% 42%, #e6f8ff 0%, #7bc8ed 48%, #1e74b5 100%)
+  );
+  box-shadow:
+    inset 0 0.7cqw 2.2cqw rgba(0, 0, 0, 0.32),
+    inset 0 0 0 0.3cqw rgba(0, 0, 0, 0.14);
+}
+
+/* Atmospheric scenic sunbeams / sparkles behind Pokémon */
+.poke-card__art-rays {
+  position: absolute;
+  inset: -35%;
+  background: var(
+    --art-rays-bg,
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.16) 0deg 12deg,
+      rgba(255, 255, 255, 0) 12deg 24deg
+    )
+  );
+  opacity: var(--art-rays-opacity, 0.55);
+  pointer-events: none;
+  transform-origin: center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poke-card-wrap:hover .poke-card__art-rays {
+  transform: rotate(10deg) scale(1.06);
+}
+
+/* Soft glowing halo directly behind the Pokémon */
+.poke-card__art-aura {
+  position: absolute;
+  width: 68%;
+  height: 82%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--art-aura-color, rgba(255, 255, 255, 0.72)) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Scenic ground horizon / clouds at bottom of art box */
+.poke-card__art-horizon {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30%;
+  background: var(
+    --art-horizon-bg,
+    linear-gradient(180deg, transparent 0%, rgba(12, 34, 62, 0.28) 100%)
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Official Pokémon Image */
+.poke-card__pokemon-img {
+  position: relative;
+  z-index: 3;
+  width: 82%;
+  height: 94%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 1.8cqw 2.6cqw rgba(10, 20, 42, 0.46));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poke-card-wrap:hover .poke-card__pokemon-img {
+  transform: scale(1.08) translateY(-2.5%);
+}
+
+/* Subtle glossy glass sweep over the art window */
+.poke-card__art-gloss {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.07) 30%,
+    rgba(255, 255, 255, 0) 50%
+  );
+}
+
+/* Fallback inline badge if completely offline & image fails */
+.poke-card__pokemon-fallback {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 0.4cqw 1cqw rgba(0, 0, 0, 0.35);
+}
+
+.poke-card__pokemon-fallback svg {
+  width: 24cqw;
+  height: 24cqw;
+}
+
+.poke-card__pokemon-fallback span {
+  font-family: var(--font-text, sans-serif);
+  font-size: 3.4cqw;
+  font-weight: 700;
+}
+
+/* Authentic Tapered Metallic Ribbon Bar beneath the art frame */
+.poke-card__caption-bar {
+  position: relative;
+  z-index: 5;
+  margin: -0.65cqw -1.1cqw 0;
+  padding: 0.9cqw 3.2cqw;
+  border-radius: 1.8cqw 0.65cqw 1.8cqw 0.65cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: rtl;
+  background: var(
+    --card-ribbon-bg,
+    linear-gradient(180deg, #fafcfe 0%, #dce4ec 45%, #b8c4d0 60%, #edf2f6 100%)
+  );
+  border: 0.34cqw solid var(--card-ribbon-border, rgba(255, 255, 255, 0.85));
+  box-shadow:
+    0 0.65cqw 1.4cqw rgba(0, 0, 0, 0.24),
+    inset 0 0.25cqw 0.3cqw rgba(255, 255, 255, 0.92);
+  color: var(--card-ribbon-ink, #1e2e40);
+  font-family: var(--font-text, "Readex Pro", sans-serif);
+  font-size: 3.05cqw;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.poke-card__caption-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+  opacity: 0.92;
+}
+
+.poke-card__caption-dot {
+  width: 1.3cqw;
+  height: 1.3cqw;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.poke-card__pokemon-tag {
+  font-family: var(--font-text, "Readex Pro", sans-serif);
+  font-size: 2.85cqw;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  opacity: 0.82;
+  direction: ltr;
+}
+
+/* ---------- SECTION 2: Spacious Game Text Area ("Text Behind/Below") ---------- */
+.poke-card__text-section {
+  position: relative;
+  z-index: 4;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 2.4cqw 4.1cqw 1.6cqw;
+  display: flex;
+  flex-direction: column;
+}
+
+.poke-card__text-box {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  border-radius: 2.7cqw;
+  padding: 3.5cqw 4.2cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background: var(--card-textbox-bg, rgba(255, 255, 255, 0.78));
+  border: 0.45cqw solid var(--card-textbox-border, rgba(255, 255, 255, 0.9));
+  box-shadow:
+    var(
+      --card-textbox-shadow,
+      0 1cqw 2.6cqw rgba(12, 34, 62, 0.16),
+      inset 0 0.45cqw 0.9cqw rgba(255, 255, 255, 0.88)
+    );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Delicate inner ornamental accent line inside the text tablet */
+.poke-card__text-box::before {
+  content: "";
+  position: absolute;
+  inset: 1.35cqw;
+  border-radius: 1.35cqw;
+  border: 0.25cqw solid var(--card-textbox-inner-line, rgba(22, 123, 192, 0.16));
+  pointer-events: none;
+}
+
+/* Tiny top decorative diamond / bar inside text box */
+.poke-card__text-accent {
+  position: absolute;
+  top: 2.2cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11cqw;
+  height: 0.65cqw;
+  border-radius: 99px;
+  background: var(--card-textbox-accent, linear-gradient(90deg, transparent, #48b2e6, transparent));
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* The Classification Game Text Itself */
+.poke-card__game-text {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  direction: rtl;
+  text-align: center;
+  color: var(--card-text-ink, #122033);
+  font-family: var(--font-text, "Readex Pro", system-ui, sans-serif);
+  font-weight: 600;
+  font-size: 4.55cqw;
+  line-height: 1.62;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  text-shadow: var(--card-text-shadow, none);
+}
+
+/* Adaptive Arabic typography sizing based on character length */
+.poke-card__game-text.is-short {
+  font-family: var(--font-display, "El Messiri", "Readex Pro", sans-serif);
+  font-size: 6.5cqw;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.poke-card__game-text.is-medium {
+  font-size: 4.75cqw;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.poke-card__game-text.is-long {
+  font-size: 4.15cqw;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.poke-card__game-text.is-xlarge {
+  font-size: 3.72cqw;
+  font-weight: 500;
+  line-height: 1.56;
+}
+
+/* Empty Template Mode — visually proves the spacious text slot */
+.poke-card__text-box.is-empty-mode {
+  background: var(--card-textbox-empty-bg, rgba(255, 255, 255, 0.56));
+}
+
+.poke-card__empty-slot {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-height: 22cqw;
+  border-radius: 1.4cqw;
+  border: 0.45cqw dashed var(--card-empty-dash, color-mix(in srgb, var(--card-text-ink, #122033) 28%, transparent));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  padding: 2.5cqw;
+  color: var(--card-text-ink, #122033);
+  opacity: 0.72;
+  direction: rtl;
+  text-align: center;
+}
+
+.poke-card__empty-slot strong {
+  font-family: var(--font-display, "El Messiri", sans-serif);
+  font-size: 4.3cqw;
+  font-weight: 700;
+}
+
+.poke-card__empty-slot span {
+  font-size: 3.1cqw;
+  opacity: 0.85;
+}
+
+/* ---------- Slim Collector Footer (Hoopoe Set Stamp + Collector #) ---------- */
+.poke-card__footer {
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 0.6cqw 4.1cqw 2.1cqw;
+  direction: rtl;
+  color: var(--card-footer-ink, rgba(16, 32, 52, 0.88));
+  font-family: var(--font-text, "Readex Pro", sans-serif);
+  font-size: 2.95cqw;
+  font-weight: 700;
+  text-shadow: var(--card-footer-shadow, 0 0.2cqw 0 rgba(255, 255, 255, 0.48));
+}
+
+.poke-card__footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.3cqw;
+}
+
+.poke-card__set-stamp {
+  width: 4.3cqw;
+  height: 4.3cqw;
+  display: block;
+  flex-shrink: 0;
+}
+
+.poke-card__footer-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5cqw;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+
+.poke-card__rarity-pip {
+  font-size: 3.3cqw;
+  line-height: 1;
+  color: var(--card-rarity-color, currentColor);
+}
+
+.poke-card__block-id {
+  padding: 0.3cqw 1.45cqw;
+  border-radius: 99px;
+  font-size: 2.55cqw;
+  font-weight: 700;
+  background: var(--card-id-pill-bg, rgba(255, 255, 255, 0.46));
+  border: 0.24cqw solid var(--card-id-pill-border, rgba(0, 0, 0, 0.14));
+}
+
+/* ---------- Holographic Foil & Specular Glare Overlays ---------- */
+.poke-card__holo,
+.poke-card__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.28s ease;
+}
+
+.poke-card__holo {
+  opacity: calc(var(--holo-opacity) * var(--card-holo-strength, 0.42));
+  background-image:
+    repeating-linear-gradient(
+      118deg,
+      rgba(255, 72, 132, 0.32) 0%,
+      rgba(255, 206, 68, 0.32) 16%,
+      rgba(72, 230, 178, 0.32) 32%,
+      rgba(72, 178, 230, 0.36) 48%,
+      rgba(164, 108, 255, 0.32) 64%,
+      rgba(255, 72, 132, 0.32) 80%
+    ),
+    radial-gradient(
+      circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0) 56%
+    );
+  background-size: 220% 220%, 100% 100%;
+  background-position: var(--mx) var(--my), center;
+  mix-blend-mode: color-dodge;
+}
+
+.poke-card__glare {
+  opacity: calc(var(--holo-opacity) * 0.55);
+  background: radial-gradient(
+    farthest-corner circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.16) 26%,
+    rgba(255, 255, 255, 0) 64%
+  );
+  mix-blend-mode: overlay;
+}
+
+/* ==========================================================================
+   10 AUTHENTIC POKÉMON TCG ARCHETYPES (Inspired by pokecardmaker.net-master)
+   ========================================================================== */
+
+/* 1. WATER CLASSIC — Huda Cerulean Sky Edition */
+.poke-card--water-classic {
+  --card-border-bg: linear-gradient(145deg, #fbe26f 0%, #f5c838 35%, #e4ae1d 70%, #f9db60 100%);
+  --card-canvas-bg:
+    radial-gradient(ellipse 85% 60% at 20% 18%, #b7e9ff 0%, transparent 58%),
+    radial-gradient(ellipse 80% 62% at 85% 84%, #2088cc 0%, transparent 62%),
+    linear-gradient(165deg, #7ad2f6 0%, #48b2e6 44%, #2993d4 100%);
+  --card-pill-ink: #0f446b;
+  --orb-bg: radial-gradient(circle at 30% 26%, #9ce5ff, #239be2 62%, #0c538b 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 34%, #eefbff 0%, #8ad7f7 42%, #1d7ec2 82%, #0d4473 100%);
+  --art-aura-color: rgba(235, 250, 255, 0.85);
+  --art-horizon-bg: linear-gradient(180deg, transparent 0%, rgba(11, 57, 98, 0.34) 100%);
+  --card-textbox-bg: rgba(244, 251, 255, 0.84);
+  --card-textbox-border: rgba(255, 255, 255, 0.94);
+  --card-textbox-inner-line: rgba(22, 123, 192, 0.22);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #48b2e6, transparent);
+  --card-text-ink: #10263b;
+  --card-footer-ink: #0d2b46;
+  --card-holo-strength: 0.34;
+}
+
+/* 2. FIRE EMBER — Classic Fire Holo */
+.poke-card--fire-ember {
+  --card-border-bg: linear-gradient(145deg, #fde068 0%, #f5c332 36%, #e1a317 70%, #fbd656 100%);
+  --card-canvas-bg:
+    radial-gradient(ellipse 75% 52% at 22% 16%, #ffd260 0%, transparent 56%),
+    radial-gradient(ellipse 78% 60% at 80% 78%, #b92b11 0%, transparent 62%),
+    linear-gradient(160deg, #ff8f34 0%, #eb5522 46%, #c83315 100%);
+  --card-pill-ink: #6e1d09;
+  --orb-bg: radial-gradient(circle at 30% 26%, #ffce6b, #ef4d1c 62%, #991a06 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 38%, #fff3c7 0%, #ff9945 45%, #c53214 84%, #6a1306 100%);
+  --art-aura-color: rgba(255, 244, 196, 0.82);
+  --art-horizon-bg: linear-gradient(180deg, transparent 0%, rgba(92, 17, 6, 0.38) 100%);
+  --card-textbox-bg: rgba(255, 249, 242, 0.86);
+  --card-textbox-border: rgba(255, 242, 224, 0.94);
+  --card-textbox-inner-line: rgba(214, 72, 25, 0.24);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #ea5822, transparent);
+  --card-text-ink: #2c140a;
+  --card-footer-ink: #fff4e8;
+  --card-footer-shadow: 0 0.3cqw 0.8cqw rgba(92, 16, 4, 0.55);
+  --card-id-pill-bg: rgba(255, 245, 232, 0.24);
+  --card-id-pill-border: rgba(255, 236, 214, 0.4);
+  --card-holo-strength: 0.44;
+}
+
+/* 3. GRASS MEADOW — Classic Emerald Botanical */
+.poke-card--grass-meadow {
+  --card-border-bg: linear-gradient(145deg, #fbe067 0%, #f3c637 36%, #dfa81b 70%, #f8d859 100%);
+  --card-canvas-bg:
+    radial-gradient(ellipse 80% 56% at 75% 22%, #d8f46c 0%, transparent 56%),
+    radial-gradient(ellipse 75% 58% at 24% 82%, #3d8e2e 0%, transparent 60%),
+    linear-gradient(162deg, #a9d944 0%, #6eb83b 48%, #479632 100%);
+  --card-pill-ink: #1a4718;
+  --orb-bg: radial-gradient(circle at 30% 26%, #b6f170, #46a833 62%, #1e5e18 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 34%, #f4ffda 0%, #99d956 45%, #37872e 84%, #184917 100%);
+  --art-aura-color: rgba(246, 255, 218, 0.82);
+  --art-horizon-bg: linear-gradient(180deg, transparent 0%, rgba(20, 62, 18, 0.34) 100%);
+  --card-textbox-bg: rgba(248, 253, 242, 0.85);
+  --card-textbox-border: rgba(255, 255, 255, 0.92);
+  --card-textbox-inner-line: rgba(65, 146, 46, 0.24);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #5aa838, transparent);
+  --card-text-ink: #162e14;
+  --card-footer-ink: #122d11;
+  --card-holo-strength: 0.36;
+}
+
+/* 4. PSYCHIC V — Obsidian Dark Holo V-Card */
+.poke-card--psychic-v {
+  --card-border-bg: linear-gradient(145deg, #2d3748 0%, #0d111a 38%, #1e293b 68%, #0a0e16 100%);
+  --card-inner-rim: linear-gradient(135deg, #e2e8f0, #64748b, #f8fafc);
+  --card-canvas-bg:
+    radial-gradient(ellipse 90% 48% at 50% 10%, rgba(182, 114, 246, 0.56) 0%, transparent 62%),
+    radial-gradient(ellipse 85% 55% at 50% 94%, rgba(126, 62, 216, 0.52) 0%, transparent 60%),
+    linear-gradient(168deg, #1b1132 0%, #100b21 48%, #21113b 100%);
+  --card-pill-bg: linear-gradient(180deg, #3c2661 0%, #241642 54%, #180e30 100%);
+  --card-pill-border: rgba(212, 178, 255, 0.58);
+  --card-pill-ink: #f3e8ff;
+  --card-pill-text-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.5);
+  --orb-bg: radial-gradient(circle at 30% 26%, #e7a6ff, #9b45d8 60%, #4c1778 100%);
+  --orb-ring: #e9d5ff;
+  --card-art-frame-bg: linear-gradient(135deg, #f8fafc 0%, #94a3b8 28%, #334155 52%, #e2e8f0 78%, #64748b 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 38%, #f3d6ff 0%, #8f47d6 45%, #341363 82%, #120826 100%);
+  --art-aura-color: rgba(235, 186, 255, 0.78);
+  --art-horizon-bg: linear-gradient(180deg, transparent 0%, rgba(14, 5, 30, 0.45) 100%);
+  --card-ribbon-bg: linear-gradient(180deg, #3b2a5d 0%, #1d1435 55%, #2f214d 100%);
+  --card-ribbon-border: rgba(226, 200, 255, 0.45);
+  --card-ribbon-ink: #ede4ff;
+  --card-textbox-bg: rgba(20, 14, 42, 0.76);
+  --card-textbox-border: rgba(206, 168, 255, 0.42);
+  --card-textbox-inner-line: rgba(192, 132, 252, 0.24);
+  --card-textbox-shadow: 0 1cqw 2.8cqw rgba(0, 0, 0, 0.42), inset 0 0.4cqw 0.8cqw rgba(216, 180, 254, 0.16);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #c084fc, transparent);
+  --card-textbox-empty-bg: rgba(24, 16, 48, 0.65);
+  --card-empty-dash: rgba(216, 180, 254, 0.52);
+  --card-text-ink: #f5f0ff;
+  --card-text-shadow: 0 0.3cqw 0.9cqw rgba(0, 0, 0, 0.45);
+  --card-footer-ink: #dfd2f8;
+  --card-footer-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.55);
+  --card-id-pill-bg: rgba(192, 132, 252, 0.2);
+  --card-id-pill-border: rgba(216, 180, 254, 0.38);
+  --card-rarity-color: #f4c4ff;
+  --card-watermark-color: #d8b4fe;
+  --card-watermark-opacity: 0.08;
+  --card-holo-strength: 0.68;
+}
+
+/* 5. LIGHTNING GOLD STAR — Metallic Brushed Gold Rare */
+.poke-card--lightning-goldstar {
+  --card-border-bg: linear-gradient(135deg, #fff2a6 0%, #e4b63c 28%, #9f7014 54%, #fce484 78%, #b9861f 100%);
+  --card-canvas-bg:
+    radial-gradient(ellipse 80% 56% at 24% 20%, #fff7b2 0%, transparent 56%),
+    radial-gradient(ellipse 75% 60% at 82% 84%, #d99b08 0%, transparent 62%),
+    linear-gradient(164deg, #ffea54 0%, #f7cb1e 48%, #dfa40e 100%);
+  --card-pill-bg: linear-gradient(180deg, #fff9d6 0%, #f1d36a 50%, #c89624 58%, #fae58c 100%);
+  --card-pill-border: rgba(255, 249, 214, 0.92);
+  --card-pill-ink: #4a3104;
+  --orb-bg: radial-gradient(circle at 30% 26%, #fff9a6, #f5c20a 60%, #9b6c04 100%);
+  --orb-glyph: #231804;
+  --card-art-frame-bg: linear-gradient(135deg, #fff9cf 0%, #dfae34 25%, #8a5e0c 50%, #f8dc76 75%, #b28019 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 34%, #ffffff 0%, #ffe66d 42%, #d8920a 82%, #623c03 100%);
+  --art-aura-color: rgba(255, 253, 224, 0.88);
+  --card-ribbon-bg: linear-gradient(180deg, #fff8cc 0%, #ecd068 48%, #c79522 60%, #f8e284 100%);
+  --card-ribbon-border: rgba(255, 250, 214, 0.9);
+  --card-ribbon-ink: #422b03;
+  --card-textbox-bg: rgba(255, 253, 240, 0.88);
+  --card-textbox-border: rgba(255, 248, 206, 0.96);
+  --card-textbox-inner-line: rgba(185, 134, 18, 0.28);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #d49612, transparent);
+  --card-text-ink: #2b1d04;
+  --card-footer-ink: #3c2704;
+  --card-rarity-color: #7c4d03;
+  --card-holo-strength: 0.58;
+}
+
+/* 6. VSTAR CELESTIAL — Pearl Silver & Gold VSTAR Edition */
+.poke-card--vstar-celestial {
+  --card-border-bg: linear-gradient(135deg, #ffffff 0%, #d4e8f7 26%, #9cb8d0 50%, #f7e6b7 76%, #e2edf6 100%);
+  --card-canvas-bg:
+    radial-gradient(ellipse 88% 44% at 50% 10%, #48b2e6 0%, transparent 62%),
+    radial-gradient(ellipse 82% 48% at 50% 92%, rgba(247, 216, 126, 0.58) 0%, transparent 64%),
+    linear-gradient(170deg, #eef8fe 0%, #d5ebf8 45%, #edf6fc 78%, #cbe4f5 100%);
+  --card-pill-bg: linear-gradient(180deg, #fffdf0 0%, #f5dc86 50%, #caa032 58%, #f8e69d 100%);
+  --card-pill-border: #ffffff;
+  --card-pill-ink: #12375a;
+  --orb-bg: radial-gradient(circle at 30% 26%, #b6ecff, #389ee0 58%, #0f4c82 100%);
+  --card-art-frame-bg: linear-gradient(135deg, #fff9d8 0%, #e5be53 26%, #ffffff 52%, #b0def4 78%, #c79a2b 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 38%, #ffffff 0%, #c6ecff 36%, #316ea8 74%, #101e40 100%);
+  --art-aura-color: rgba(255, 255, 255, 0.9);
+  --art-horizon-bg: linear-gradient(180deg, transparent 0%, rgba(16, 30, 64, 0.42) 100%);
+  --card-ribbon-bg: linear-gradient(180deg, #1b3158 0%, #101e3b 55%, #1d3560 100%);
+  --card-ribbon-border: #f3d57c;
+  --card-ribbon-ink: #f8ecd0;
+  --card-textbox-bg: rgba(255, 255, 255, 0.86);
+  --card-textbox-border: rgba(229, 190, 83, 0.65);
+  --card-textbox-inner-line: rgba(56, 158, 224, 0.25);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #d4a635, #48b2e6, transparent);
+  --card-text-ink: #0f2238;
+  --card-footer-ink: #102b47;
+  --card-rarity-color: #b88412;
+  --card-watermark-color: #48b2e6;
+  --card-watermark-opacity: 0.1;
+  --card-holo-strength: 0.62;
+}
+
+/* 7. TRAINER SUPPORTER — Brushed Silver Sheet (Maximum Readability) */
+.poke-card--trainer-supporter {
+  --card-border-bg: linear-gradient(145deg, #fbe068 0%, #f5c93a 36%, #e4b11f 70%, #f8d85c 100%);
+  --card-canvas-bg:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.48) 0px,
+      rgba(255, 255, 255, 0.48) 2px,
+      rgba(205, 217, 229, 0.28) 2px,
+      rgba(205, 217, 229, 0.28) 4px
+    ),
+    linear-gradient(180deg, #dde5ee 0%, #f3f7fa 28%, #e4ebf2 68%, #d2dce7 100%);
+  --card-texture-opacity: 0.22;
+  --card-pill-bg: linear-gradient(180deg, #48b2e6 0%, #2b8ecf 52%, #166db0 100%);
+  --card-pill-border: #ffffff;
+  --card-pill-ink: #ffffff;
+  --card-pill-text-shadow: 0 0.3cqw 0.6cqw rgba(10, 48, 82, 0.4);
+  --orb-bg: radial-gradient(circle at 30% 26%, #ffae68, #ec5b22 62%, #a8320c 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 38%, #ffffff 0%, #c6eff8 42%, #4cb2d4 80%, #1d6488 100%);
+  --art-aura-color: rgba(255, 255, 255, 0.85);
+  --card-textbox-bg: rgba(255, 255, 255, 0.92);
+  --card-textbox-border: #cbd8e6;
+  --card-textbox-inner-line: rgba(72, 178, 230, 0.24);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #ec5b22, #48b2e6, transparent);
+  --card-text-ink: #132030;
+  --card-footer-ink: #1d3145;
+  --card-watermark-color: #48b2e6;
+  --card-watermark-opacity: 0.06;
+  --card-holo-strength: 0.28;
+}
+
+/* Signature serrated Trainer side ticks on left & right inside canvas */
+.poke-card--trainer-supporter .poke-card__inner::after {
+  content: "";
+  position: absolute;
+  inset: 11% 0 6%;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    repeating-linear-gradient(
+      180deg,
+      rgba(235, 134, 42, 0.62) 0px,
+      rgba(235, 134, 42, 0.62) 2px,
+      transparent 2px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(235, 134, 42, 0.62) 0px,
+      rgba(235, 134, 42, 0.62) 2px,
+      transparent 2px,
+      transparent 5px
+    );
+  background-position: left center, right center;
+  background-size: 2.1cqw 100%, 2.1cqw 100%;
+  background-repeat: no-repeat;
+}
+
+/* 8. FAIRY LIGHT — Rose-Gold Pearl Blossom */
+.poke-card--fairy-light {
+  --card-border-bg: linear-gradient(135deg, #f8d8c8 0%, #d49d7a 32%, #a66c50 56%, #f5d3c1 80%, #c68d6c 100%);
+  --card-canvas-bg:
+    radial-gradient(ellipse 80% 52% at 22% 18%, #ffe4f5 0%, transparent 56%),
+    radial-gradient(ellipse 78% 60% at 82% 84%, #d63c94 0%, transparent 64%),
+    linear-gradient(164deg, #ff9ed6 0%, #f268b8 48%, #d9469b 100%);
+  --card-pill-bg: linear-gradient(180deg, #fff6f9 0%, #f5d6e4 52%, #e0b3c8 60%, #fae8f0 100%);
+  --card-pill-border: #fff5f9;
+  --card-pill-ink: #6a1647;
+  --orb-bg: radial-gradient(circle at 30% 26%, #ffc4e6, #e84fa3 60%, #8f1a5d 100%);
+  --card-art-frame-bg: linear-gradient(135deg, #fff2eb 0%, #e5b7a2 26%, #a6715b 50%, #f8dbd0 76%, #bf8b76 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 34%, #fff8fc 0%, #ffc2e6 42%, #c93f8d 82%, #681448 100%);
+  --art-aura-color: rgba(255, 245, 251, 0.88);
+  --card-ribbon-bg: linear-gradient(180deg, #fff3ee 0%, #efd2c6 50%, #cf9e8c 60%, #f7dfd4 100%);
+  --card-ribbon-ink: #5a1c3f;
+  --card-textbox-bg: rgba(255, 248, 252, 0.86);
+  --card-textbox-border: rgba(255, 255, 255, 0.94);
+  --card-textbox-inner-line: rgba(214, 60, 148, 0.24);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #e858aa, transparent);
+  --card-text-ink: #351025;
+  --card-footer-ink: #fff4fa;
+  --card-footer-shadow: 0 0.3cqw 0.8cqw rgba(102, 16, 66, 0.55);
+  --card-id-pill-bg: rgba(255, 240, 248, 0.24);
+  --card-id-pill-border: rgba(255, 232, 244, 0.42);
+  --card-holo-strength: 0.52;
+}
+
+/* 9. DRAGON GILDED — Burnished Olive-Gold & Teal Foil */
+.poke-card--dragon-gilded {
+  --card-border-bg: linear-gradient(135deg, #f6e099 0%, #c8a245 30%, #7d5d1a 56%, #ebd07c 82%, #9e7a28 100%);
+  --card-canvas-bg:
+    radial-gradient(ellipse 84% 56% at 24% 20%, #e9d97e 0%, transparent 56%),
+    radial-gradient(ellipse 78% 60% at 80% 82%, #5f5b1e 0%, transparent 62%),
+    linear-gradient(164deg, #c7b048 0%, #998532 48%, #6d6122 100%);
+  --card-pill-bg: linear-gradient(180deg, #faf1ce 0%, #dec46c 50%, #a88a2e 58%, #f2de94 100%);
+  --card-pill-border: #fbf4d6;
+  --card-pill-ink: #362c09;
+  --orb-bg: radial-gradient(circle at 30% 26%, #f4dc7a, #b68d23 60%, #5c4308 100%);
+  --card-art-frame-bg: linear-gradient(135deg, #fff4c6 0%, #cbb05c 26%, #6e591f 50%, #ebd68d 76%, #947a32 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 36%, #fff9dc 0%, #86ccb8 42%, #24686e 80%, #0e323d 100%);
+  --art-aura-color: rgba(255, 250, 214, 0.84);
+  --card-ribbon-bg: linear-gradient(180deg, #f8ecc0 0%, #d8bc62 50%, #a6882c 60%, #eed788 100%);
+  --card-ribbon-ink: #352a08;
+  --card-textbox-bg: rgba(252, 249, 236, 0.88);
+  --card-textbox-border: rgba(246, 224, 153, 0.92);
+  --card-textbox-inner-line: rgba(138, 114, 34, 0.28);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #a8892a, transparent);
+  --card-text-ink: #241e09;
+  --card-footer-ink: #fbf4d8;
+  --card-footer-shadow: 0 0.3cqw 0.8cqw rgba(46, 38, 8, 0.62);
+  --card-id-pill-bg: rgba(255, 248, 218, 0.22);
+  --card-id-pill-border: rgba(255, 242, 198, 0.4);
+  --card-holo-strength: 0.56;
+}
+
+/* 10. METAL PRISM — Titanium Silver Rainbow Holo */
+.poke-card--metal-prism {
+  --card-border-bg: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 26%, #7b8a9b 50%, #eef2f6 76%, #94a3b8 100%);
+  --card-canvas-bg:
+    radial-gradient(ellipse 84% 52% at 22% 18%, #ffffff 0%, transparent 56%),
+    radial-gradient(ellipse 78% 60% at 84% 84%, #64748b 0%, transparent 64%),
+    linear-gradient(164deg, #d7e0ea 0%, #a6b4c4 48%, #7f8fa2 100%);
+  --card-pill-bg: linear-gradient(180deg, #ffffff 0%, #d8e1eb 50%, #a7b5c4 58%, #eef3f8 100%);
+  --card-pill-ink: #1e2d3e;
+  --orb-bg: radial-gradient(circle at 30% 26%, #e6eef7, #8b9bad 60%, #445263 100%);
+  --art-stage-bg:
+    radial-gradient(circle at 50% 34%, #ffffff 0%, #cfe0f2 40%, #5a7290 78%, #223044 100%);
+  --art-aura-color: rgba(255, 255, 255, 0.9);
+  --card-textbox-bg: rgba(248, 251, 255, 0.87);
+  --card-textbox-border: rgba(255, 255, 255, 0.94);
+  --card-textbox-inner-line: rgba(94, 114, 138, 0.25);
+  --card-textbox-accent: linear-gradient(90deg, transparent, #607a99, #48b2e6, transparent);
+  --card-text-ink: #162230;
+  --card-footer-ink: #142230;
+  --card-holo-strength: 0.72;
+}
+
+/* Signature diagonal silver V-blade accent on Psychic V */
+.poke-card--psychic-v .poke-card__inner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.02) 26%,
+    transparent 27%
+  );
+}
+
+/* Signature celestial gold corner sweep on VSTAR Celestial */
+.poke-card--vstar-celestial .poke-card__inner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.1cqw;
+  background: linear-gradient(90deg, #b88a1e 0%, #fff4bc 38%, #48b2e6 72%, #d4a635 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Signature double gold foil corner accent on Lightning Gold Star */
+.poke-card--lightning-goldstar .poke-card__inner::after {
+  content: "";
+  position: absolute;
+  inset: 1.2cqw;
+  border-radius: 1.5cqw;
+  border: 0.35cqw solid rgba(255, 248, 196, 0.52);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Reduced Motion Respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .poke-card-wrap {
+    animation: none;
+  }
+  .poke-card,
+  .poke-card__pokemon-img,
+  .poke-card__art-rays {
+    transition: none;
+  }
+}
